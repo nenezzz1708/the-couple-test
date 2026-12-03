@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Couple Test</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #101116;
+    color: #f5f5f5;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(16,17,22,0.92);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid #292b35;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span,
+.red {
+    color: #e63946;
+}
+
+.nav-text {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+section {
+    min-height: 100vh;
+    padding: 120px 8% 70px;
+}
+
+.small-label {
+    color: #e63946;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.main-btn {
+    background: #e63946;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.main-btn:hover {
+    background: #b92532;
+    transform: translateY(-3px);
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #1c1e27;
+    border: 1px solid #343642;
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #e63946;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+
+#login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at center, #29202b 0%, transparent 55%),
+        #101116;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 550px;
+}
+
+.login-content h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.login-content p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.login-form {
+    max-width: 400px;
+}
+
+.error {
+    color: #ff7777;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* QUIZ */
+
+#quiz,
+#questions,
+#memory {
+    background: #171820;
+}
+
+.quiz-box {
+    max-width: 750px;
+    background: #20222c;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #343642;
+}
+
+.progress {
+    height: 6px;
+    background: #393b47;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #e63946;
+    transition: 0.3s;
+}
+
+.question-number {
+    color: #e63946;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.question {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+}
+
+.option {
+    padding: 15px;
+    background: #292b36;
+    color: white;
+    text-align: left;
+    border: 1px solid #41434e;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.option:hover {
+    border-color: #e63946;
+    background: #34252c;
+}
+
+.option.selected {
+    background: #51252d;
+    border-color: #e63946;
+}
+
+.quiz-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.quiz-bottom span {
+    color: #999;
+    font-size: 12px;
+}
+
+/* RESULT */
+
+#result {
+    text-align: center;
+    background:
+        radial-gradient(circle at center, #29202b 0%, #101116 65%);
+}
+
+.result-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 45px 25px;
+    background: #20222c;
+    border: 1px solid #343642;
+    border-radius: 15px;
+}
+
+.score {
+    font-size: 75px;
+    font-weight: 800;
+    color: #e63946;
+    margin: 20px 0;
+}
+
+.result-card p {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* QUESTIONS */
+
+.question-card {
+    max-width: 750px;
+    background: #20222c;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #343642;
+    margin-bottom: 20px;
+}
+
+.question-card small {
+    color: #e63946;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.question-card h3 {
+    font-size: 17px;
+    margin: 12px 0 18px;
+}
+
+/* MEMORY */
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.memory-card {
+    background: #22242e;
+    border: 1px solid #343642;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.memory-card:hover {
+    transform: translateY(-7px);
+    border-color: #e63946;
+}
+
+.memory-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #292b36;
+}
+
+.memory-info {
+    padding: 20px;
+}
+
+.memory-info h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.memory-info small {
+    color: #e63946;
+    font-size: 11px;
+}
+
+.memory-info p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101116;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-box,
+    .question-card {
+        padding: 22px;
+    }
+
+    .question {
+        font-size: 19px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .login-content {
+        text-align: left;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">OUR<span>ARCHIVE.</span></div>
+    <div class="nav-text">PERSONAL EXAM</div>
+</nav>
+
+<!-- LOGIN -->
+<section id="login">
+
+    <div class="login-content">
+
+        <div class="small-label">A LITTLE PLACE ABOUT US</div>
+
+        <h1>
+            Welcome to<br>
+            Our <span class="red">Archive.</span>
+        </h1>
+
+        <p>
+            Sebuah halaman web yang cuma aku yang bisa bikin.
+            Selamat, ujian sayang.
+        </p>
+
+        <div class="login-form">
+
+            <input
+                type="text"
+                id="nameInput"
+                placeholder="Masukkan nama pacar kamu"
+            >
+
+            <input
+                type="date"
+                id="dateInput"
+            >
+
+            <button class="main-btn" onclick="login()">
+                Enter Archive →
+            </button>
+
+            <div class="error" id="loginError"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PILIHAN GANDA -->
+<section id="quiz" class="hidden">
+
+    <div class="small-label">LET'S TEST YOUR MEMORY</div>
+
+    <h2 class="section-title">
+        The <span class="red">Quiz.</span>
+    </h2>
+
+    <p class="section-subtitle">
+        Seberapa ingat kamu sama princes yang gemes ini?
+    </p>
+
+    <div class="quiz-box">
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question-number" id="questionNumber">
+            QUESTION 01
+        </div>
+
+        <h3 class="question" id="questionText"></h3>
+
+        <div class="options" id="options"></div>
+
+        <div class="quiz-bottom">
+
+            <span id="questionCount">1 / 6</span>
+
+            <button
+                class="main-btn"
+                id="nextButton"
+                onclick="nextQuestion()"
+            >
+                Next →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HASIL SCORE -->
+<section id="result" class="hidden">
+
+    <div class="small-label">QUIZ COMPLETED</div>
+
+    <div class="result-card">
+
+        <h2>
+            Quiz <span class="red">Result.</span>
+        </h2>
+
+        <div class="score" id="scoreText">0/6</div>
+
+        <p id="resultMessage"></p>
+
+        <button class="main-btn" onclick="showQuestions()">
+            Continue →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- A FEW QUESTIONS -->
+<section id="questions" class="hidden">
+
+    <div class="small-label">SOMETHING TO ASK</div>
+
+    <h2 class="section-title">
+        A Few <span class="red">Questions.</span>
+    </h2>
+
+    <p class="section-subtitle">
+        Ada hal yang harus kamu jawab dengan hati.
+        Jawab jujur ya!
+    </p>
+
+    <div class="question-card">
+
+        <small>QUESTION 01</small>
+
+        <h3>
+            Tujuan dan alasan kamu ngajak aku pacaran?
+        </h3>
+
+        <textarea
+            id="answer1"
+            placeholder="Tulis jawaban kamu di sini..."
+        ></textarea>
+
+    </div>
+
+    <div class="question-card">
+
+        <small>QUESTION 02</small>
+
+        <h3>
+            Apa momen paling berkesan setelah kamu bareng aku?
+        </h3>
+
+        <textarea
+            id="answer2"
+            placeholder="Tulis jawaban kamu di sini..."
+        ></textarea>
+
+    </div>
+
+    <div class="question-card">
+
+        <small>QUESTION 03</small>
+
+        <h3>
+            Apa hal yang paling kamu suka dan kamu gasuka dari sikap aku?
+        </h3>
+
+        <textarea
+            id="answer3"
+            placeholder="Tulis jawaban kamu di sini..."
+        ></textarea>
+
+    </div>
+
+    <div class="question-card">
+
+        <small>QUESTION 04</small>
+
+        <h3>
+            Apa harapan kamu untuk huungan kita kedepannya?
+        </h3>
+
+        <textarea
+            id="answer4"
+            placeholder="Tulis jawaban kamu di sini..."
+        ></textarea>
+
+    </div>
+
+    <button class="main-btn" onclick="sendResultToWhatsApp()">
+        Kirim Jawaban ke WhatsApp →
+    </button>
+
+    <p style="color:#999; font-size:12px; margin-top:12px; margin-bottom:20px;">
+        Setelah WhatsApp terbuka, tekan tombol Kirim. Kalau sudah, kamu bisa lanjut melihat memory.
+    </p>
+</section>
+
+
+
+
+
+<script>
+
+/* =================================
+   DATA LOGIN
+================================= */
+
+const EXPECTED_NAME = "nenez";
+const EXPECTED_DATE = "2026-10-11";
+
+// GANTI nomor di bawah dengan nomor WhatsApp kamu.
+// Gunakan kode negara 62, tanpa tanda +, spasi, atau angka 0 di depan.
+// Contoh format: 6281234567890
+const WHATSAPP_NUMBER = "62 831-0586-2891";
+
+// Menyimpan pilihan jawaban agar ikut dikirim ke WhatsApp.
+let userAnswers = [];
+let visitorName = "";
+let visitorDate = "";
+
+
+/* =================================
+   DATA PILIHAN GANDA
+================================= */
+
+const questions = [
+
+    {
+        question: "Dimana kita pertama kali ketemu?",
+        options: [
+            "Kanitra",
+            "Dojo",
+            "Plant A",
+            "Parkiran"
+        ],
+        answer: 1
+    },
+
+    {
+        question: "Siapa nama lengkap pacar kamu?",
+        options: [
+            "Sugiman",
+            "Nenez",
+            "Fisca Tri Agnesa",
+            "Fisca Putri Simanjuntak"
+        ],
+        answer: 2
+    },
+
+    {
+        question: "Apa wish list pacar kamu yang imoet ini?",
+        options: [
+            "Punya babi polkadot",
+            "Punya anak",
+            "Beli semua HP lipat di dunia",
+            "Jadi wakil presiden"
+        ],
+        answer: 0
+    },
+
+    {
+        question: "Di mana kita pertama kali kenal?",
+        options: [
+            "Instagram",
+            "Sekolah",
+            "Teman",
+            "Dating apps"
+        ],
+        answer: 0
+    },
+
+    {
+        question: "Apa jajanan favorit Nenez imoet nan gemas ini?",
+        options: [
+            "Sempol",
+            "Roti bakar",
+            "Seblak",
+            "Telur gulung"
+        ],
+        answer: 0
+    },
+
+    {
+        question: "Dimana tempat kita jadian?",
+        options: [
+            "PT UTPE",
+            "Hotel",
+            "Kosan",
+            "Chat"
+        ],
+        answer: 1
+    }
+
+];
+
+
+/* =================================
+   SISTEM LOGIN
+================================= */
+
+function login() {
+
+    const name = document
+        .getElementById("nameInput")
+        .value.trim();
+
+    const date = document
+        .getElementById("dateInput")
+        .value;
+
+    const error = document.getElementById("loginError");
+
+    if (name === "" || date === "") {
+
+        error.textContent =
+            "Isi nama dan tanggal jadian dulu!";
+
+        return;
+    }
+
+    if (
+        name.toLowerCase() !== EXPECTED_NAME.toLowerCase() ||
+        date !== EXPECTED_DATE
+    ) {
+
+        error.textContent = "OON.";
+
+        return;
+    }
+
+    visitorName = name;
+    visitorDate = date;
+    userAnswers = [];
+
+    document.getElementById("quiz").classList.remove("hidden");
+
+    document.getElementById("quiz").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    showQuestion();
+
+}
+
+
+/* =================================
+   SISTEM PILIHAN GANDA
+================================= */
+
+let currentQuestion = 0;
+let selectedAnswer = null;
+let score = 0;
+
+
+function showQuestion() {
+
+    selectedAnswer = null;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "QUESTION " +
+        String(currentQuestion + 1).padStart(2, "0");
+
+    document.getElementById("questionText").textContent =
+        q.question;
+
+    document.getElementById("questionCount").textContent =
+        (currentQuestion + 1) + " / " + questions.length;
+
+    const progress =
+        (currentQuestion / questions.length) * 100;
+
+    document.getElementById("progressBar").style.width =
+        progress + "%";
+
+    const optionsContainer =
+        document.getElementById("options");
+
+    optionsContainer.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = function() {
+
+            document.querySelectorAll(".option").forEach(btn => {
+                btn.classList.remove("selected");
+            });
+
+            button.classList.add("selected");
+
+            selectedAnswer = index;
+
+        };
+
+        optionsContainer.appendChild(button);
+
+    });
+
+    const nextButton =
+        document.getElementById("nextButton");
+
+    nextButton.textContent =
+        currentQuestion === questions.length - 1
+        ? "Finish →"
+        : "Next →";
+
+}
+
+
+function nextQuestion() {
+
+    if (selectedAnswer === null) {
+
+        alert("Pilih salah satu jawaban dulu!");
+
+        return;
+    }
+
+    // Simpan jawaban yang dipilih, termasuk jika jawabannya salah.
+    userAnswers[currentQuestion] = selectedAnswer;
+
+    if (
+        selectedAnswer ===
+        questions[currentQuestion].answer
+    ) {
+
+        score++;
+
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+
+/* =================================
+   HASIL SCORE
+================================= */
+
+function showResult() {
+
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("scoreText").textContent =
+        score + "/" + questions.length;
+
+    let message = "";
+
+    if (score === questions.length) {
+
+        message = "GELO!!! KAMU BENER SEMUA WOIII.";
+
+    } else if (score >= 3) {
+
+        message = "Not bad! Premiumin dulu ya ingetannya.";
+
+    } else {
+
+        message = "OON BANGET SIH!!! LIBUR NEN 1 TAHUN.";
+
+    }
+
+    document.getElementById("resultMessage").textContent =
+        message;
+
+    document.getElementById("progressBar").style.width =
+        "100%";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =================================
+   A FEW QUESTIONS
+================================= */
+
+function showQuestions() {
+
+    document.getElementById("questions").classList.remove("hidden");
+
+    document.getElementById("questions").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =================================
+   KIRIM HASIL KE WHATSAPP
+================================= */
+
+function sendResultToWhatsApp() {
+
+    const answer1 = document.getElementById("answer1").value.trim();
+    const answer2 = document.getElementById("answer2").value.trim();
+    const answer3 = document.getElementById("answer3").value.trim();
+
+    // Pastikan semua jawaban pertanyaan bebas sudah diisi.
+    if (answer1 === "" || answer2 === "" || answer3 === "") {
+        alert("Jawab semua pertanyaan dulu sebelum mengirim hasilnya!");
+        return;
+    }
+
+    // Susun daftar jawaban pilihan ganda.
+    let multipleChoiceText = "";
+
+    questions.forEach((question, index) => {
+        const chosenIndex = userAnswers[index];
+        const chosenAnswer = chosenIndex === undefined
+            ? "Belum dijawab"
+            : question.options[chosenIndex];
+
+        multipleChoiceText +=
+            (index + 1) + ". " + question.question + "\\n" +
+            "Jawaban: " + chosenAnswer + "\\n";
+    });
+
+    // Susun pesan yang akan dibuka di WhatsApp.
+    const message =
+        "HASIL THE COUPLE TEST\\n\\n" +
+        "Nama: " + visitorName + "\\n" +
+        "Tanggal jadian: " + visitorDate + "\\n" +
+        "Score: " + score + "/" + questions.length + "\\n\\n" +
+
+        "JAWABAN PILIHAN GANDA\\n" +
+        multipleChoiceText + "\\n" +
+
+        "JAWABAN PERTANYAAN BEBAS\\n" +
+        "1. Apa kesan pertama kamu waktu kenal aku?\\n" +
+        answer1 + "\\n\\n" +
+
+        "2. Apa momen paling berkesan selama kita bersama?\\n" +
+        answer2 + "\\n\\n" +
+
+        "3. Apa hal yang ingin kamu lakukan bareng aku?\\n" +
+        answer3;
+
+    // WhatsApp akan terbuka; pengirim tetap harus menekan tombol Kirim.
+    const whatsappURL =
+        "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
+
+
+</script>
+
+</body>
+</html>
